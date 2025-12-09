@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Foodie — Account</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">Foodie</div>
+    <nav class="top-nav">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="cart.html">Cart <span id="nav-cart-count" class="nav-badge">0</span></a>
+      <a href="account.html" class="active">Account</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="account-section">
+      <h1>My Account</h1>
+      <div class="account-info">
+        <div class="user-avatar">
+          <img src="Screenshot 2025-12-09 114712.png" alt="User Avatar" />
+        </div>
+        <div class="user-details">
+          <h2 id="user-name">John Doe</h2>
+          <p id="user-email">john@example.com</p>
+          <p id="user-phone">+1 234 567 8900</p>
+          <button class="btn edit-profile-btn">Edit Profile</button>
+        </div>
+      </div>
+
+      <div class="order-history">
+        <h2>Order History</h2>
+        <div id="orders-list">
+          <!-- Order history populated by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="edit-profile-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Edit Profile</h2>
+      <form id="edit-profile-form">
+        <div class="form-group">
+          <label for="edit-name">Name</label>
+          <input type="text" id="edit-name" required />
+        </div>
+        <div class="form-group">
+          <label for="edit-email">Email</label>
+          <input type="email" id="edit-email" required />
+        </div>
+        <div class="form-group">
+          <label for="edit-phone">Phone</label>
+          <input type="tel" id="edit-phone" required />
+        </div>
+        <button type="submit" class="btn">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    © Foodie — Demo
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      populateAccount();
+      updateNavCartCount();
+    });
+  </script>
+</body>
+</html>

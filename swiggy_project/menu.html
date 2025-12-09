@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Foodie — Menu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="logo">Foodie</div>
+      <nav class="top-nav">
+        <a href="index.html">Home</a>
+        <a href="menu.html" class="active">Menu</a>
+        <a href="cart.html">Cart <span id="nav-cart-count" class="nav-badge">0</span></a>
+        <a href="login.html">Login</a>
+        <a href="account.html">Account</a>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" title="Toggle Theme"></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h1>Our Menu</h1>
+      <div class="filters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="breakfast">Breakfast</button>
+        <button class="filter-btn" data-category="indian">Indian</button>
+        <button class="filter-btn" data-category="chinese">Chinese</button>
+        <button class="filter-btn" data-category="italian">Italian</button>
+        <button class="filter-btn" data-category="desserts">Desserts</button>
+        <button class="filter-btn" data-category="beverages">Beverages</button>
+      </div>
+      <div class="menu-grid" id="menu-grid">
+        <!-- Menu items populated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © Foodie — Demo
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      populateMenu();
+      updateNavCartCount();
+    });
+  </script>
+</body>
+</html>
